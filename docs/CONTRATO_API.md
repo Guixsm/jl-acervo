@@ -138,6 +138,30 @@ As mensagens deverão ser claras e compreensíveis, permitindo identificar o mot
 
 Erros inesperados durante o processamento deverão retornar `500 Internal Server Error`.
 
+### 6.1. Regras de validação (Sprint 4)
+
+As regras abaixo valem para o cadastro (`POST /api/livros`) e para a edição (`PUT /api/livros/{id}`). Todos os campos são obrigatórios.
+
+| Campo | Regra | Exemplo de mensagem |
+|---|---|---|
+| `titulo` | Obrigatório, não pode ser vazio nem conter só espaços, máximo de 255 caracteres | `O campo título não pode ficar vazio.` |
+| `autor` | Obrigatório, não pode ser vazio nem conter só espaços, máximo de 255 caracteres | `O campo autor deve ter no máximo 255 caracteres.` |
+| `anoPublicacao` | Número inteiro entre 1 e o ano atual | `Ano de publicação inválido. Informe um ano entre 1 e 2026.` |
+| `genero` | Obrigatório, não pode ser vazio nem conter só espaços, máximo de 255 caracteres | `O campo gênero não pode ficar vazio.` |
+
+- Espaços no início e no fim dos textos são removidos antes de salvar.
+- Na edição, todos os dados são validados antes de alterar o livro: se algum for inválido, nada é atualizado.
+
+**Respostas de erro** (sempre no formato `{ "mensagem": "..." }`):
+
+| Situação | Código HTTP |
+|---|---|
+| Campo inválido (vazio, grande demais, ano fora do intervalo) | `400 Bad Request` |
+| JSON malformado ou campo com tipo errado (ex.: `"anoPublicacao": "abc"`) | `400 Bad Request` |
+| ID da URL que não é número (ex.: `PUT /api/livros/abc`) | `400 Bad Request` |
+| Livro não encontrado na edição | `404 Not Found` |
+| Erro inesperado no servidor | `500 Internal Server Error` |
+
 ## 7. Fluxo de comunicação
 
 1. O usuário preenche o formulário no frontend.

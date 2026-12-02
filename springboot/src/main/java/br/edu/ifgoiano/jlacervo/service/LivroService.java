@@ -15,13 +15,17 @@ public class LivroService {
     }
     public Livro cadastrarLivro(Livro livro) {
 
-        // Verifica os dados recebidos
-        livro.setTitulo(livro.getTitulo());
-        livro.setAutor(livro.getAutor());
-        livro.setAnoPublicacao(livro.getAnoPublicacao());
-        livro.setGenero(livro.getGenero());
+        // Valida TODOS os campos antes de gravar: o construtor de Livro lança
+        // IllegalArgumentException (com a mensagem do erro) se algum dado for inválido.
+        // Também já devolve os textos sem espaços nas pontas.
+        Livro livroValidado = new Livro(
+                livro.getTitulo(),
+                livro.getAutor(),
+                livro.getAnoPublicacao(),
+                livro.getGenero());
+
         //salva o livro no banco de dados
-        return livroRepository.save(livro);
+        return livroRepository.save(livroValidado);
     }
 
     //edita os dados de livro cadastrado
@@ -32,11 +36,19 @@ public class LivroService {
                 .orElseThrow(() ->
                     new java.util.NoSuchElementException("Livro não encontrado."));
 
+        // Valida os novos dados ANTES de alterar o livro existente, para que um dado
+        // inválido nunca deixe o livro só parcialmente atualizado.
+        Livro dadosValidados = new Livro(
+                novosDados.getTitulo(),
+                novosDados.getAutor(),
+                novosDados.getAnoPublicacao(),
+                novosDados.getGenero());
+
         // Atualiza os dados do livro existente.
-        livro.setTitulo(novosDados.getTitulo());
-        livro.setAutor(novosDados.getAutor());
-        livro.setAnoPublicacao(novosDados.getAnoPublicacao());
-        livro.setGenero(novosDados.getGenero());
+        livro.setTitulo(dadosValidados.getTitulo());
+        livro.setAutor(dadosValidados.getAutor());
+        livro.setAnoPublicacao(dadosValidados.getAnoPublicacao());
+        livro.setGenero(dadosValidados.getGenero());
 
         // Salva as alterações no banco de dados.
         return livroRepository.save(livro);

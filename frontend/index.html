@@ -110,22 +110,22 @@
                 
                 <div class="campo">
                 <label for="titulo">Título do livro</label>
-                <input type="text" name="titulo" placeholder="Título do livro" required>
+                <input type="text" name="titulo" placeholder="Título do livro" maxlength="255" required>
                 </div>
 
                 <div class="campo">
                 <label for="autor">Nome do autor</label>
-                <input type="text" name="autor" placeholder="Nome do autor" required>
+                <input type="text" name="autor" placeholder="Nome do autor" maxlength="255" required>
                 </div>
 
                 <div class="campo">
                 <label for="ano">Ano de publicação</label>
-                <input type="number" name="ano" placeholder="Ano de publicação" required>
+                <input type="number" name="ano" placeholder="Ano de publicação" min="1" step="1" required>
                 </div>
 
                 <div class="campo">
                 <label for="genero">Gênero do livro</label>
-                <input type="text" name="genero" placeholder="Gênero do livro" required>
+                <input type="text" name="genero" placeholder="Gênero do livro" maxlength="255" required>
                 </div>
 
                 <button type="submit" >Cadastrar</button>

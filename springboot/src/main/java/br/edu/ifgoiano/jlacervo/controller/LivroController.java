@@ -2,7 +2,6 @@
 package br.edu.ifgoiano.jlacervo.controller;
 
 import java.util.List;
-import java.util.NoSuchElementException;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -50,47 +49,28 @@ public class LivroController {
     }
 
     // POST: cadastra um novo livro.
+    // Dados inválidos lançam IllegalArgumentException, tratada pelo GlobalExceptionHandler (400).
     @PostMapping
-    public ResponseEntity<?> cadastrarLivro(@RequestBody Livro livro) {
-        try {
-            Livro livroCadastrado = livroService.cadastrarLivro(livro);
+    public ResponseEntity<Livro> cadastrarLivro(@RequestBody Livro livro) {
+        Livro livroCadastrado = livroService.cadastrarLivro(livro);
 
-            return ResponseEntity
-                    .status(HttpStatus.CREATED)
-                    .body(livroCadastrado);
-
-        } catch (IllegalArgumentException erro) {
-            return ResponseEntity
-                    .badRequest()
-                    .body(erro.getMessage());
-        }
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(livroCadastrado);
     }
 
     // PUT: recebe o ID e os novos dados para livro
+    // Livro inexistente (404) e dados inválidos (400) são tratados pelo GlobalExceptionHandler.
     @PutMapping("/{id}")
-    public ResponseEntity<?> editarLivro(
+    public ResponseEntity<Livro> editarLivro(
             @PathVariable Long id,
             @RequestBody Livro livro) {
 
-        try {
-            //solicita ao Service 
-            Livro livroAtualizado = livroService.editarLivro(id, livro);
+        //solicita ao Service
+        Livro livroAtualizado = livroService.editarLivro(id, livro);
 
-            //retorna 200 quando atualizado
-            return ResponseEntity.ok(livroAtualizado);
-
-        } catch (NoSuchElementException erro) {
-            //retorna 404 se não existe
-            return ResponseEntity
-                    .status(HttpStatus.NOT_FOUND)
-                    .body(erro.getMessage());
-
-        } catch (IllegalArgumentException erro) {
-            //retorna 400 se inválidos
-            return ResponseEntity
-                    .badRequest()
-                    .body(erro.getMessage());
-        }
+        //retorna 200 quando atualizado
+        return ResponseEntity.ok(livroAtualizado);
     }
 
 }
