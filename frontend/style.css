@@ -113,9 +113,72 @@ a:focus-visible {
 
 #tela-biblioteca {
     display: none;
+    flex: 1;
     width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
+}
+
+:root {
+    --sidebar: #b97a74;
+    --faixa: #8c1c34;
+    --pilula: #a12a27;
+    --card: #dba9a0;
+}
+
+.sidebar {
+    flex: 0 0 220px;
+    background: var(--sidebar);
+    border-left: 14px solid var(--faixa);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+}
+.sidebar-titulo { color: #fff; font-family: "Sekuya", sans-serif; margin: 0; }
+.sidebar-nav { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+
+.menu-item {
+    background: var(--pilula);
+    color: #fff;
+    border-radius: 999px;
+    padding: 10px 24px;
+    text-align: left;
+}
+.menu-item:hover,
+.menu-item.ativo { background: #7d211f; }
+
+.menu-voltar { margin-top: auto; background: #6b2a2a; }
+.menu-voltar:hover { background: #4f1d1d; }
+
+.catalogo { flex: 1; min-width: 0; padding: 24px; }
+.catalogo-banner {
+    background: var(--faixa);
+    color: #fff;
+    font-family: "Sekuya", sans-serif;
+    text-align: center;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+.catalogo-filtros { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.catalogo-filtros input { flex: 1 1 240px; width: auto; }
+#filtro-genero {
+    min-height: 48px; padding: 0 12px; font-size: 16px;
+    border: 1px solid #cccccc; border-radius: 8px;
+}
+
+.card-livro { background: var(--card); border: 0; border-radius: 28px; }
+
+#modal-cadastro {
+    border: 0; border-radius: 24px; padding: 24px;
+    width: calc(100% - 32px); max-width: 520px;
+}
+#modal-cadastro::backdrop { background: rgba(0, 0, 0, 0.45); }
+
+@media (max-width: 700px) {
+    #tela-biblioteca { flex-direction: column; }
+    .sidebar { flex-basis: auto; border-left: 0; border-top: 10px solid var(--faixa); }
+    .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+    .menu-voltar { margin-top: 16px; }
 }
 
 #lista-livros {

@@ -151,7 +151,7 @@ formularioLogin.addEventListener("submit", (event) => {
     event.preventDefault();
 
     telaLogin.style.display = "none";
-    telaBiblioteca.style.display = "block";
+    telaBiblioteca.style.display = "flex";
 
     carregarLivros();
 });
