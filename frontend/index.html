@@ -84,29 +84,46 @@
 </div>
 </div> 
 
-    <div id="tela-biblioteca">
-    
-        <header>
+        <div id="tela-biblioteca">
 
-            <h1> 
-                J.L. Acervo
-            </h1>
+  <aside class="sidebar">
 
-            <p>
-                Sua biblioteca digital
-            </p>
-        </header>
+    <h2 class="sidebar-titulo">MENU</h2>
 
-        <main>
-            
-            <section>
-                <h2>
-                    Cadastrar novo livro
-                </h2>
+    <nav class="sidebar-nav">
 
-            </section>
+      <button class="menu-item ativo" data-acao="todos">Todos</button>
+      <button class="menu-item" data-acao="cadastrar">Cadastrar</button>
+      <button class="menu-item" data-acao="genero">Gênero</button>
+      <button class="menu-item" data-acao="busca">Busca</button>
 
-            <form id="formulario-livro">
+    </nav>
+
+    <button class="menu-voltar" data-acao="voltar">Voltar</button>
+
+  </aside>
+
+  <main class="catalogo">
+
+    <div class="catalogo-banner">MENU</div>
+
+    <div class="catalogo-filtros">
+
+      <input type="text" id="campo-busca" placeholder="Buscar por título ou autor">
+
+      <select id="filtro-genero"><option value="">Todos os gêneros</option></select>
+
+    </div>
+
+    <div id="lista-livros"></div>
+
+  </main>
+
+  <dialog id="modal-cadastro">
+
+    <h2>Cadastrar novo livro</h2>
+
+     <form id="formulario-livro">
                 
                 <div class="campo">
                 <label for="titulo">Título do livro</label>
@@ -131,25 +148,11 @@
                 <button type="submit" >Cadastrar</button>
 
             </form>
-
-            <section>
-
-                <h2>
-                    Livros cadastrados
-                </h2>
-
-                    <input type="text" id="campo-busca" placeholder="Buscar por título ou autor">
-                    
-                <div id="lista-livros">
-
-                </div>
-
-            </section>
-
-        </main>
-
-            </div>
-
+    
+    <button type="button" id="fechar-modal">Cancelar</button>
+  </dialog>
+</div>
+    
         <script src="script.js"></script>
 
     </body>
