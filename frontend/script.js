@@ -53,6 +53,53 @@ campoBusca.addEventListener("input", () => carregarLivros(campoBusca.value.trim(
 
 const formulario = document.querySelector("#formulario-livro");
 
+// Mesmas regras do backend (classe Livro). O backend continua sendo a validação
+// oficial; aqui só evitamos uma requisição à toa e damos a mensagem na hora.
+const TAMANHO_MAXIMO_TEXTO = 255;
+const ANO_MINIMO = 1;
+const ANO_MAXIMO = new Date().getFullYear();
+
+// O navegador só sabe o ano atual em tempo de execução, então o "max" é definido aqui.
+formulario.elements["ano"].max = ANO_MAXIMO;
+
+// Devolve o texto do erro encontrado nos dados, ou null se estiver tudo certo.
+function validarLivro(livro, anoDigitado) {
+    const campos = [
+        ["título", livro.titulo],
+        ["autor", livro.autor],
+        ["gênero", livro.genero]
+    ];
+
+    for (const [nome, valor] of campos) {
+        if (valor === "") {
+            return "O campo " + nome + " não pode ficar vazio.";
+        }
+        if (valor.length > TAMANHO_MAXIMO_TEXTO) {
+            return "O campo " + nome + " deve ter no máximo " + TAMANHO_MAXIMO_TEXTO + " caracteres.";
+        }
+    }
+
+    if (anoDigitado === "" || !Number.isInteger(livro.anoPublicacao)
+        || livro.anoPublicacao < ANO_MINIMO || livro.anoPublicacao > ANO_MAXIMO) {
+        return "Ano de publicação inválido. Informe um ano entre " + ANO_MINIMO + " e " + ANO_MAXIMO + ".";
+    }
+
+    return null;
+}
+
+// A API devolve erros no formato { "mensagem": "..." } (contrato, seção 6).
+async function lerMensagemDeErro(resposta) {
+    try {
+        const corpo = await resposta.json();
+        if (corpo && corpo.mensagem) {
+            return corpo.mensagem;
+        }
+    } catch (erro) {
+        // corpo vazio ou que não é JSON: usa a mensagem padrão abaixo
+    }
+    return "Não foi possível cadastrar o livro. Verifique os dados e tente novamente.";
+}
+
 formulario.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -60,11 +107,17 @@ formulario.addEventListener("submit", async (event) => {
     const dados = new FormData(formulario);
 
     const livro = {
-        titulo: dados.get("titulo"),
-        autor: dados.get("autor"),
+        titulo: dados.get("titulo").trim(),
+        autor: dados.get("autor").trim(),
         anoPublicacao: Number(dados.get("ano")),
-        genero: dados.get("genero")
+        genero: dados.get("genero").trim()
     };
+
+    const erroDeValidacao = validarLivro(livro, String(dados.get("ano")).trim());
+    if (erroDeValidacao) {
+        alert(erroDeValidacao);
+        return;
+    }
 
     try {
         const resposta = await fetch("http://localhost:8080/api/livros", {
@@ -79,8 +132,9 @@ formulario.addEventListener("submit", async (event) => {
     if (resposta.ok) {
         alert("Livro cadastrado com sucesso!");
         formulario.reset();
+        carregarLivros(campoBusca.value.trim());
     } else {
-        alert("Não foi possível cadastrar o livro. Verifique os dados e tente novamente.");
+        alert(await lerMensagemDeErro(resposta));
     }
 
     } catch (erro) {

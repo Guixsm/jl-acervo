@@ -1,5 +1,7 @@
 package br.edu.ifgoiano.jlacervo.model;
 
+import java.time.Year;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,6 +10,11 @@ import jakarta.persistence.Id;
 // @Entity: esta classe passa a ser a tabela "livro" no MySQL (necessário para a listagem GET).
 @Entity
 public class Livro{
+
+    // Regras de validação (únicas fontes de verdade; o frontend e a documentação seguem estes valores).
+    // 255 = tamanho das colunas VARCHAR(255) de titulo, autor e genero no banco.
+    public static final int TAMANHO_MAXIMO_TEXTO = 255;
+    public static final int ANO_MINIMO = 1;
 
     // Chave primária gerada pelo MySQL. Sem getter de propósito, para o id não aparecer no JSON.
     @Id
@@ -42,32 +49,35 @@ public class Livro{
     }
     
     public void setTitulo(String titulo){
-        if (titulo == null || titulo.isBlank()){
-            throw new IllegalArgumentException ("O campo título não pode ficar vazio.");
-        }else{
-            this.titulo = titulo;
-        }
+        this.titulo = validarTexto(titulo, "título");
     }
     public void setAutor(String autor){
-        if (autor == null || autor.isBlank()){
-            throw new IllegalArgumentException ("O campo autor não pode ficar vazio.");
-        }else{
-            this.autor = autor;
-        }
+        this.autor = validarTexto(autor, "autor");
     }
     public void setAnoPublicacao(int anoPublicacao){
-        if (anoPublicacao <= 0){
-            throw new IllegalArgumentException ("Ano inválido");
+        // O ano máximo é o ano atual: um livro não pode ter sido publicado no futuro.
+        int anoMaximo = Year.now().getValue();
+        if (anoPublicacao < ANO_MINIMO || anoPublicacao > anoMaximo){
+            throw new IllegalArgumentException ("Ano de publicação inválido. Informe um ano entre " + ANO_MINIMO + " e " + anoMaximo + ".");
         }else{
             this.anoPublicacao = anoPublicacao;
         }
     }
     public void setGenero(String genero){
-        if (genero == null || genero.isBlank()){
-            throw new IllegalArgumentException ("Gênero inválido.");
-        }else{
-            this.genero = genero;
+        this.genero = validarTexto(genero, "gênero");
+    }
+
+    // Validação comum aos campos de texto: não pode ser nulo/vazio/só espaços e
+    // não pode passar do tamanho da coluna no banco. Devolve o texto sem espaços nas pontas.
+    private static String validarTexto(String valor, String nomeCampo){
+        if (valor == null || valor.isBlank()){
+            throw new IllegalArgumentException ("O campo " + nomeCampo + " não pode ficar vazio.");
         }
+        String limpo = valor.trim();
+        if (limpo.length() > TAMANHO_MAXIMO_TEXTO){
+            throw new IllegalArgumentException ("O campo " + nomeCampo + " deve ter no máximo " + TAMANHO_MAXIMO_TEXTO + " caracteres.");
+        }
+        return limpo;
     }
     
     public void ficha(){
