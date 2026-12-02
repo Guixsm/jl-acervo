@@ -3,13 +3,36 @@
     src: url("fonts/SEKUYA-REGULAR.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
 }
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
-    background-color: #f4f6f8;
+    background-color: #EDDEA2;
     color: #222222;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+img,
+svg {
+    max-width: 100%;
+    height: auto;
 }
 
 h1, h2 {
@@ -18,17 +41,16 @@ h1, h2 {
 
 header {
     background-color: #1e3a8f;
-    color:#ffffff;
+    color: #ffffff;
     text-align: center;
-    padding: 30px;
-    margin-bottom: 40px;
-
+    padding: 20px 16px;
+    margin-bottom: 24px;
 }
 
-section{
+section {
     background-color: #ffffff;
-    padding: 20px;
-    margin: 20px;
+    padding: 16px;
+    margin: 12px;
     border-radius: 12px;
     border: 1px solid #cccccc;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
@@ -40,27 +62,34 @@ section{
     margin-bottom: 15px;
     border-radius: 10px;
     border: 1px solid #cccccc;
+    overflow-wrap: anywhere;
 }
 
 form {
-    padding: 0 20px;
-    box-sizing: border-box;
+    padding: 0 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+    align-items: end;
+}
+
+.campo {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 8px;
 }
 
 input {
+    width: 100%;
+    min-height: 48px;
     padding: 12px;
     border: 1px solid #cccccc;
     border-radius: 8px;
     font-size: 16px;
-    width: 250px;
 }
 
 button {
+    min-height: 48px;
     background-color: #1e3a5f;
     color: #ffffff;
     padding: 12px 20px;
@@ -75,156 +104,49 @@ button:hover {
     background-color: #2563eb;
 }
 
-@media (max-width: 700px) {
-    #tela-login {
-        flex-direction: column;
-        height: auto;
-        min-height: calc(100vh - 40px);
-    }
-
-    .painel-formulario,
-    .painel-imagem {
-        width: 100%;
-    }
-
-    .painel-imagem {
-        min-height: 250px;
-    }
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #a12a27;
+    outline-offset: 2px;
 }
 
-form {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-    align-items: end;
-}
-
-.campo {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-input {
-    width: 100%;
-    box-sizing: border-box;
-}
 #tela-biblioteca {
     display: none;
-}
-.formulario-login {
-    width: 75%;
-    background-color: #c98278;
-    border-radius: 20px;
-    padding: 30px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: stretch;
-    width: 80%;
-    max-width: 400px;
-    min-height: 900px;
-    border-radius: 85.33px;
-
-
-}
-#tela-login {
-    display: flex;
-    width: calc(100% - 40px);
-    height: calc(100vh - 40px);
-    margin: 20px;
-    box-sizing: border-box;
-    background-color: transparent;
-    border-radius: 12px;
-    overflow: hidden;
-}
-.painel-formulario,
-.painel-imagem {
-    width: 50%;
-    padding: 30px;
-    box-sizing: border-box;
-}
-
-.painel-formulario {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background-color: transparent;
-}
-.painel-imagem {
-    background-color: #e8dfd0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-@media (max-width: 700px) {
-    #tela-login {
-        flex-direction: column;
-    }
-
-    .painel-formulario,
-    .painel-imagem {
-        width: 100%;
-    }
-
-    .painel-imagem {
-        min-height: 250px;
-    }
-}
-.link-recuperacao {
-    align-self: center;
-    color: #000000;
-    font-size: 20px;
-    text-decoration: none;
-    display: block;
-    margin-top: 30px;
-    margin-bottom: 10px;
-
-}
-
-.link-recuperacao:hover {
-    text-decoration: underline;
-}
-.imagem-biblioteca {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
+    max-width: 1200px;
+    margin: 0 auto;
 }
-.painel-imagem {
-    position: relative;
-    overflow: hidden;
-    min-height: 600px;
-    background-color: transparent;
+
+#lista-livros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 15px;
 }
-.painel-imagem {
-    min-height: 600px;
+
+#lista-livros .card-livro {
+    margin-bottom: 0;
 }
+
 .cabecalho-login {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-
-    padding: 20px 4%;
+    gap: 8px 24px;
+    padding: 16px 4%;
     margin: 0;
-
     background-color: transparent;
     color: #713b22;
-
     box-shadow: none;
     border: none;
 }
 
 .cabecalho-login h1 {
     margin: 0;
-    font-size: 65px;
+    font-size: clamp(36px, 9vw, 65px);
     text-align: left;
-    padding-left: 55px;
-    box-sizing: border-box;
+    padding-left: clamp(0px, 3vw, 55px);
     font-family: Arial, sans-serif;
     font-weight: 900;
     -webkit-text-stroke: 0.5px;
@@ -243,26 +165,91 @@ input {
     color: #30251f;
     text-decoration: none;
     font-size: 14px;
+    padding: 12px 0;
 }
 
 .cabecalho-login a:hover {
     color: #a12a27;
 }
-body {
-    margin: 0;
-    background-color: #EDDEA2;
+
+#tela-login {
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 24px);
+    flex: 1 0 auto;
+    margin: 12px;
+    background-color: transparent;
+    border-radius: 12px;
+    overflow: hidden;
 }
+
+.painel-formulario,
+.painel-imagem {
+    width: 100%;
+}
+
 .painel-formulario {
-    width: 30%;
-    padding: 15px 5px;
-    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 0;
+    background-color: transparent;
 }
 
 .painel-imagem {
-    width: 70%;
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
     padding: 0;
-    box-sizing: border-box;
+    min-height: 250px;
+    overflow: hidden;
+    background-color: transparent;
 }
+
+.imagem-biblioteca {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.formulario-login {
+    width: 100%;
+    max-width: 400px;
+    padding: 24px 20px;
+    background-color: #c98278;
+    border-radius: clamp(28px, 8vw, 85px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.formulario-login h2 {
+    color: #ffffff;
+    font-size: clamp(18px, 5vw, 24px);
+    margin: 0 0 16px;
+    text-align: center;
+    font-family: "Sekuya", sans-serif;
+}
+
+.icones-livros {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.icone-livros {
+    width: clamp(120px, 45vw, 300px);
+    height: auto;
+}
+
 #formulario-login {
     display: flex;
     flex-direction: column;
@@ -271,32 +258,25 @@ body {
     width: 100%;
     padding: 0;
 }
-#formulario-login input {
-    width: 100%;
-}        
-.formulario-login h2 {
-    color: #ffffff;
-    font-size: 24px;
-    margin-bottom: 25px;
-    text-align: center;
-    font-family: "Sekuya", sans-serif;
-}
+
 #formulario-login label {
     font-family: Arial, sans-serif;
     font-size: 14px;
     font-weight: bold;
     color: #713b22;
 }
+
 #formulario-login input {
+    width: 100%;
     background-color: #ffffff;
     border: 1px solid #d6b6a8;
     border-radius: 8px;
     padding: 13px;
     font-family: Arial, sans-serif;
-    font-size: 14px;
+    font-size: 16px;
 }
 
-#formulario-login button {
+#formulario-login button[type="submit"] {
     background-color: #a12a27;
     color: #ffffff;
     border: none;
@@ -310,21 +290,24 @@ body {
     transition: background-color 0.3s ease;
 }
 
-#formulario-login button:hover {
+#formulario-login button[type="submit"]:hover {
     background-color: #7d211f;
 }
+
 .link-recuperacao {
     align-self: center;
+    display: block;
+    padding: 8px 0;
     color: #713b22;
     font-family: Arial, sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     text-decoration: none;
-    margin-top: -4px;
 }
 
 .link-recuperacao:hover {
     text-decoration: underline;
 }
+
 .separador-login {
     display: flex;
     align-items: center;
@@ -341,14 +324,16 @@ body {
     height: 1px;
     background-color: #d6b6a8;
 }
+
 .botoes-sociais {
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
     width: 100%;
 }
 
 .botao-social {
-    flex: 1;
+    flex: 1 1 120px;
     background-color: #ffffff;
     color: #713b22;
     border: 1px solid #d6b6a8;
@@ -362,13 +347,81 @@ body {
 .botao-social:hover {
     background-color: #f5e8e3;
 }
-.icones-livros {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 15px;
+
+@media (min-width: 600px) {
+    header {
+        padding: 30px;
+        margin-bottom: 40px;
+    }
+
+    section {
+        padding: 20px;
+        margin: 20px;
+    }
+
+    form {
+        padding: 0 20px;
+        gap: 20px;
+    }
+
+    #tela-login {
+        width: calc(100% - 40px);
+        margin: 20px;
+    }
+
+    .formulario-login {
+        max-width: 480px;
+        padding: 30px;
+    }
+
+    .imagem-biblioteca {
+        max-height: 640px;
+    }
 }
 
-.icone-livros {
-    width: 300px;
-    height: auto;
+@media (min-width: 900px) and (orientation: landscape) {
+    #tela-login {
+        flex-direction: row;
+        min-height: 640px;
+    }
+
+    .painel-formulario {
+        flex: 0 0 clamp(320px, 32%, 460px);
+        width: auto;
+        padding: 15px 5px;
+    }
+
+    .painel-imagem {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        min-height: 600px;
+    }
+
+    .imagem-biblioteca {
+        height: 100%;
+        max-height: none;
+    }
+
+    .formulario-login {
+        min-height: 640px;
+        justify-content: center;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    #tela-login {
+        min-height: auto;
+    }
+
+    .icones-livros {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
 }
