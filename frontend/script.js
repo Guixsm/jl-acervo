@@ -1,5 +1,16 @@
 const listaLivros = document.querySelector("#lista-livros");
 
+const filtroGenero = document.querySelector("#filtro-genero");
+const modalCadastro = document.querySelector("#modal-cadastro");
+const cabecalhoLogin = document.querySelector(".cabecalho-login");
+
+function popularGeneros(livros) {
+    if (filtroGenero.value) return;
+    filtroGenero.replaceChildren(new Option("Todos os gêneros", ""));
+    [...new Set(livros.map((l) => l.genero))].sort()
+        .forEach((g) => filtroGenero.add(new Option(g, g)));
+}
+
 async function carregarLivros(busca = "") {
 
     try {
@@ -12,7 +23,11 @@ async function carregarLivros(busca = "") {
             throw new Error("Resposta da API: " + resposta.status);
         }
 
-        const livros = await resposta.json();
+        let livros = await resposta.json();
+popularGeneros(livros);
+if (filtroGenero.value) {
+    livros = livros.filter((l) => l.genero === filtroGenero.value);
+}
 
         listaLivros.innerHTML = "";
 
@@ -132,6 +147,7 @@ formulario.addEventListener("submit", async (event) => {
     if (resposta.ok) {
         alert("Livro cadastrado com sucesso!");
         formulario.reset();
+        modalCadastro.close();
         carregarLivros(campoBusca.value.trim());
     } else {
         alert(await lerMensagemDeErro(resposta));
@@ -154,4 +170,35 @@ formularioLogin.addEventListener("submit", (event) => {
     telaBiblioteca.style.display = "flex";
 
     carregarLivros();
+});
+
+formularioLogin.addEventListener("submit", () => {
+    cabecalhoLogin.style.display = "none";
+});
+
+filtroGenero.addEventListener("change", () => carregarLivros(campoBusca.value.trim()));
+document.querySelector("#fechar-modal").addEventListener("click", () => modalCadastro.close());
+
+document.querySelector(".sidebar").addEventListener("click", (e) => {
+    const botao = e.target.closest("[data-acao]");
+    if (!botao) return;
+    const acao = botao.dataset.acao;
+
+    if (acao === "voltar") {
+        telaBiblioteca.style.display = "none";
+        telaLogin.style.display = "flex";
+        cabecalhoLogin.style.display = "flex";
+        return;
+    }
+
+    document.querySelectorAll(".menu-item").forEach((b) => b.classList.remove("ativo"));
+    botao.classList.add("ativo");
+
+    if (acao === "todos") { campoBusca.value = ""; filtroGenero.value = ""; carregarLivros(); }
+    if (acao === "cadastrar") modalCadastro.showModal();
+    if (acao === "genero") {
+    filtroGenero.focus();
+    try { filtroGenero.showPicker(); } catch (e) { /* sem showPicker: fica só o foco */ }
+}
+    if (acao === "busca") campoBusca.focus();
 });
