@@ -52,14 +52,17 @@ jl-acervo/
 │
 ├── docs/
 │   ├── CONTRATO_API.md
-│   ├── Guia Banco de Dados
-│   ├── RELATÓRIO DE TESTES - SPRINT 2.md
+│   ├── Guia banco de dados
+│   ├── RELATORIO DE TESTES - SPRINT 2.md
+│   ├── RELATORIO DE TESTES - SPRINT.md
 │   └── banco.sql
 │
 ├── frontend/
+│   ├── assets/
+│   ├── fonts/
 │   ├── index.html
 │   ├── script.js
-│   └── style.css
+│   └── style.css  └── style.css
 │
 ├── springboot/
 │   ├── .mvn/
