@@ -571,3 +571,13 @@ a:focus-visible {
     margin: 2px 0;
     font-size: 12px;
 }
+.botoes-sociais { flex-direction: column; }
+
+.botao-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: none;
+    width: 100%;
+}
