@@ -41,6 +41,15 @@ if (filtroGenero.value) {
             const card = document.createElement("div");
             card.classList.add("card-livro");
 
+                        if (livro.capa) {
+                card.classList.add("com-capa");
+                const imagem = document.createElement("img");
+                imagem.src = livro.capa;
+                imagem.alt = "Capa de " + livro.titulo;
+                imagem.classList.add("capa-img");
+                card.appendChild(imagem);
+            }
+
             [
                 ["h3", livro.titulo],
                 ["p", "Autor: " + livro.autor],
@@ -128,6 +137,17 @@ formulario.addEventListener("submit", async (event) => {
         genero: dados.get("genero").trim()
     };
 
+    
+        const arquivo = dados.get("capa");
+    if (arquivo && arquivo.size > 0) {
+        try {
+            livro.capa = await redimensionarImagem(arquivo);
+        } catch (erro) {
+            alert("Não foi possível ler a imagem escolhida. Tente outro arquivo.");
+            return;
+        }
+    }
+
     const erroDeValidacao = validarLivro(livro, String(dados.get("ano")).trim());
     if (erroDeValidacao) {
         alert(erroDeValidacao);
@@ -202,3 +222,26 @@ document.querySelector(".sidebar").addEventListener("click", (e) => {
 }
     if (acao === "busca") campoBusca.focus();
 });
+function redimensionarImagem(arquivo, larguraMax = 300, alturaMax = 450) {
+    return new Promise((resolve, reject) => {
+        const leitor = new FileReader();
+        leitor.onerror = reject;
+        leitor.onload = () => {
+            const img = new Image();
+            img.onerror = reject;
+            img.onload = () => {
+                const escala = Math.min(1, larguraMax / img.width, alturaMax / img.height);
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.round(img.width * escala);
+                canvas.height = Math.round(img.height * escala);
+                const ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#fff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL("image/jpeg", 0.8));
+            };
+            img.src = leitor.result;
+        };
+        leitor.readAsDataURL(arquivo);
+    });
+}
