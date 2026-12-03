@@ -1,6 +1,6 @@
 @font-face {
     font-family: "Sekuya";
-    src: url("fonts/SEKUYA-REGULAR.ttf") format("truetype");
+    src: url("fonts/sekuya-regular.ttf") format("truetype");
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -113,9 +113,123 @@ a:focus-visible {
 
 #tela-biblioteca {
     display: none;
+    flex: 1;
     width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
+}
+
+:root {
+    --sidebar: #b97a74;
+    --faixa: #8c1c34;
+    --pilula: #a12a27;
+    --card: #dba9a0;
+}
+
+.sidebar {
+    flex: 0 0 220px;
+    background: var(--sidebar);
+    border-left: 14px solid var(--faixa);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+}
+.sidebar-titulo { color: #fff; font-family: "Sekuya", sans-serif; margin: 0; }
+.sidebar-nav { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+
+.menu-item {
+    background: var(--pilula);
+    color: #fff;
+    border-radius: 999px;
+    padding: 10px 24px;
+    text-align: left;
+}
+.menu-item:hover,
+.menu-item.ativo { background: #7d211f; }
+
+.menu-voltar { margin-top: auto; background: #6b2a2a; }
+.menu-voltar:hover { background: #4f1d1d; }
+
+.catalogo { flex: 1; min-width: 0; padding: 24px; }
+.catalogo-banner {
+    background: var(--faixa);
+    color: #fff;
+    font-family: "Sekuya", sans-serif;
+    text-align: center;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+.catalogo-filtros { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.catalogo-filtros input { flex: 1 1 240px; width: auto; }
+#filtro-genero {
+    min-height: 48px; padding: 0 12px; font-size: 16px;
+    border: 1px solid #cccccc; border-radius: 8px;
+}
+
+.card-livro { background: var(--card); border: 0; border-radius: 28px; }
+
+#modal-cadastro {
+    border: 0;
+    border-radius: clamp(28px, 8vw, 56px);
+    background: #c98278;
+    color: #713b22;
+    padding: 32px 28px;
+    width: calc(100% - 32px);
+    max-width: 440px;
+}
+#modal-cadastro::backdrop { background: rgba(69, 30, 14, 0.55); }
+
+#modal-cadastro h2 {
+    margin: 0 0 20px;
+    color: #ffffff;
+    font-family: "Sekuya", sans-serif;
+    font-size: clamp(18px, 5vw, 24px);
+    text-transform: uppercase;
+}
+
+/* zera o recuo e o grid do "form" global: uma coluna só */
+#modal-cadastro form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 0;
+    align-items: stretch;
+}
+
+#modal-cadastro label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #713b22;
+}
+#modal-cadastro input {
+    background: #ffffff;
+    border: 1px solid #d6b6a8;
+    border-radius: 8px;
+}
+#modal-cadastro :focus-visible { outline-color: #ffffff; }
+
+/* os dois botões com a mesma largura dos campos */
+#modal-cadastro button {
+    width: 100%;
+    font-weight: bold;
+    border-radius: 8px;
+}
+#modal-cadastro button[type="submit"] { background: #a12a27; margin-top: 6px; }
+#modal-cadastro button[type="submit"]:hover { background: #7d211f; }
+
+#fechar-modal {
+    margin-top: 12px;
+    background: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+#fechar-modal:hover { background: rgba(255, 255, 255, 0.18); }git add .
+
+@media (max-width: 700px) {
+    #tela-biblioteca { flex-direction: column; }
+    .sidebar { flex-basis: auto; border-left: 0; border-top: 10px solid var(--faixa); }
+    .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+    .menu-voltar { margin-top: 16px; }
 }
 
 #lista-livros {
@@ -134,7 +248,7 @@ a:focus-visible {
     align-items: center;
     justify-content: space-between;
     gap: 8px 24px;
-    padding: 16px 4%;
+    padding: 16px 1%;
     margin: 0;
     background-color: transparent;
     color: #713b22;
@@ -143,7 +257,7 @@ a:focus-visible {
 }
 
 .cabecalho-login h1 {
-    margin: 0;
+    margin: 5px;
     font-size: clamp(36px, 9vw, 65px);
     text-align: left;
     padding-left: clamp(0px, 3vw, 55px);
@@ -424,4 +538,253 @@ a:focus-visible {
         transition: none !important;
         animation: none !important;
     }
+}
+#lista-livros {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+    gap: 20px;
+}
+
+/* mensagens ("Nenhum livro...", erro) não devem ficar presas numa coluna estreita */
+#lista-livros:not(:has(.card-livro)) {
+    display: block;
+}
+
+/* tile rosado com placeholder de capa */
+.card-livro {
+    padding: 14px;
+    color: #451e0e;
+}
+.card-livro::before {
+    content: "";
+    display: block;
+    aspect-ratio: 2 / 3;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #8c1c34, #5a1222);
+}
+.card-livro h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    line-height: 1.25;
+}
+.card-livro p {
+    margin: 2px 0;
+    font-size: 12px;
+}
+.botoes-sociais { flex-direction: column; }
+
+.botao-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex: none;
+    width: 100%;
+}
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 50vh;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("assets/padrao-livro.png");
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+}
+body::before { top: 0;    background-position: top center; }
+body::after  { bottom: 0; background-position: bottom center; }
+
+.login-cadastro,
+.login-rodape {
+    margin: 0;
+    text-align: center;
+    color: #a84423;
+    font-size: 12px;
+}
+.login-cadastro a { color: #ffffff; font-weight: bold; }
+.login-rodape { font-size: 10px; letter-spacing: 0.04em; color: #ffffff; }
+
+@media (min-width: 900px) and (orientation: landscape) {
+    #tela-login {
+        overflow: visible;
+        align-items: stretch;
+        min-height: 620px;
+    }
+
+    /* card: sobe pro topo e fica mais compacto */
+    .painel-formulario { justify-content: flex-start; }
+    .formulario-login {
+        min-height: 0;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 24px 28px;
+    }
+    .icone-livros { width: 200px; }
+
+    /* a imagem deixa de definir a altura da tela */
+    .painel-imagem {
+        position: relative;
+        overflow: visible;
+        padding: 0;
+        min-height: 0;
+    }
+    .imagem-biblioteca {
+        position: absolute;
+        top: 20px;
+        left: 40px;
+        width: calc(100% - 52px);
+        height: calc(100% - 40px);
+        max-height: none;
+        object-fit: cover;
+        border-radius: 28px;
+        z-index: 1;
+    }
+
+    /* moldura inclinada atrás da foto */
+    .painel-imagem::before {
+        content: "";
+        position: absolute;
+        top: 14px;
+        left: 36px;
+        width: calc(100% - 44px);
+        height: calc(100% - 28px);
+        border: 2px solid #7d211f;
+        border-radius: 28px;
+        transform: skewY(-3deg);
+        z-index: 0;
+    }
+
+    /* reflexo diagonal sobre a foto */
+    .painel-imagem::after {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: 40px;
+        width: calc(100% - 52px);
+        height: calc(100% - 40px);
+        border-radius: 28px;
+        background: linear-gradient(to top right, rgba(255, 255, 255, 0.22) 0 45%, transparent 45%);
+        pointer-events: none;
+        z-index: 2;
+    }
+}
+@media (min-width: 900px) and (orientation: landscape) {
+    .painel-imagem::after {
+        background: linear-gradient(to top left, rgba(255, 255, 255, 0.14) 0 45%, transparent 45%);
+    }
+}
+/* título centralizado sobre o card (layout empilhado: janela estreita ou vertical) */
+@media not all and (min-width: 900px) and (orientation: landscape) {
+    .cabecalho-login {
+        justify-content: center;
+        text-align: center;
+    }
+    .cabecalho-login h1 {
+        width: 100%;
+        padding-left: 0;
+        text-align: center;
+    }
+    .cabecalho-login nav { justify-content: center; }
+}
+
+/* mais respiro entre os campos do login (vale para todos os tamanhos) */
+#formulario-login { gap: 20px; }
+#formulario-login label { margin-bottom: -10px; }  /* mantém cada label colado ao seu campo */
+.formulario-login { gap: 14px; }
+
+.formulario-login h2 { margin-bottom: 32px; }   /* mais ar entre o título e o e-mail */
+#formulario-login { margin-block: 24px; }        /* afasta o bloco do título e do rodapé */
+
+@media (min-width: 900px) and (orientation: landscape) {
+    #tela-login { min-height: calc(100dvh - 130px); }
+    .painel-formulario { align-self: stretch; padding-bottom: 0; }
+    .formulario-login { flex: 1; min-height: 100%; justify-content: space-between; }
+}
+
+/* letras maiores */
+.formulario-login h2 { font-size: clamp(22px, 2.2vw, 30px); margin-bottom: 32px; }
+#formulario-login label { font-size: 17px; }
+#formulario-login input { font-size: 17px; }
+#formulario-login button[type="submit"] { font-size: 18px; }
+.link-recuperacao { font-size: 16px; }
+.separador-login { font-size: 15px; }
+.botao-social { font-size: 16px; }
+.login-cadastro { font-size: 15px; }
+.login-rodape { font-size: 12px; }
+.cabecalho-login a { font-size: 16px; }
+
+.icone-livros { margin-bottom: 16px; }
+.icone-livros .icone-livros,
+.icone-livros img { width: clamp(260px, 22vw, 340px); }
+
+@media (min-width: 900px) and (orientation: landscape) {
+    .icone-livros img,
+    img.icone-livros { width: clamp(280px, 22vw, 360px); }
+}
+
+.cabecalho-login h1 { margin-top: 0; position: relative; top: 24px; }
+
+.capa-img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.card-livro.com-capa::before {
+    display: none;
+}
+
+.capa-img {
+    margin-bottom: 12px;
+}
+
+.formulario-login {
+    background-color: #b25d55;
+}
+.login-cadastro {
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.login-cadastro a {
+    color: #ffffff;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.login-cadastro a:hover {
+    color: #f5e6be;
+}
+/* rótulos Email e Senha */
+#formulario-login label {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* "ou" entre o Entrar e os botões sociais */
+.separador-login {
+    color: #f5e6be;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.separador-login::before,
+.separador-login::after {
+    border-color: rgba(255, 255, 255, 0.75);
+}
+
+/* Esqueceu a senha? */
+#formulario-login a {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }

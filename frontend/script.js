@@ -1,5 +1,16 @@
 const listaLivros = document.querySelector("#lista-livros");
 
+const filtroGenero = document.querySelector("#filtro-genero");
+const modalCadastro = document.querySelector("#modal-cadastro");
+const cabecalhoLogin = document.querySelector(".cabecalho-login");
+
+function popularGeneros(livros) {
+    if (filtroGenero.value) return;
+    filtroGenero.replaceChildren(new Option("Todos os gêneros", ""));
+    [...new Set(livros.map((l) => l.genero))].sort()
+        .forEach((g) => filtroGenero.add(new Option(g, g)));
+}
+
 async function carregarLivros(busca = "") {
 
     try {
@@ -12,7 +23,11 @@ async function carregarLivros(busca = "") {
             throw new Error("Resposta da API: " + resposta.status);
         }
 
-        const livros = await resposta.json();
+        let livros = await resposta.json();
+popularGeneros(livros);
+if (filtroGenero.value) {
+    livros = livros.filter((l) => l.genero === filtroGenero.value);
+}
 
         listaLivros.innerHTML = "";
 
@@ -25,6 +40,15 @@ async function carregarLivros(busca = "") {
 
             const card = document.createElement("div");
             card.classList.add("card-livro");
+
+                        if (livro.capa) {
+                card.classList.add("com-capa");
+                const imagem = document.createElement("img");
+                imagem.src = livro.capa;
+                imagem.alt = "Capa de " + livro.titulo;
+                imagem.classList.add("capa-img");
+                card.appendChild(imagem);
+            }
 
             [
                 ["h3", livro.titulo],
@@ -113,6 +137,17 @@ formulario.addEventListener("submit", async (event) => {
         genero: dados.get("genero").trim()
     };
 
+    
+        const arquivo = dados.get("capa");
+    if (arquivo && arquivo.size > 0) {
+        try {
+            livro.capa = await redimensionarImagem(arquivo);
+        } catch (erro) {
+            alert("Não foi possível ler a imagem escolhida. Tente outro arquivo.");
+            return;
+        }
+    }
+
     const erroDeValidacao = validarLivro(livro, String(dados.get("ano")).trim());
     if (erroDeValidacao) {
         alert(erroDeValidacao);
@@ -132,6 +167,7 @@ formulario.addEventListener("submit", async (event) => {
     if (resposta.ok) {
         alert("Livro cadastrado com sucesso!");
         formulario.reset();
+        modalCadastro.close();
         carregarLivros(campoBusca.value.trim());
     } else {
         alert(await lerMensagemDeErro(resposta));
@@ -151,7 +187,61 @@ formularioLogin.addEventListener("submit", (event) => {
     event.preventDefault();
 
     telaLogin.style.display = "none";
-    telaBiblioteca.style.display = "block";
+    telaBiblioteca.style.display = "flex";
 
     carregarLivros();
 });
+
+formularioLogin.addEventListener("submit", () => {
+    cabecalhoLogin.style.display = "none";
+});
+
+filtroGenero.addEventListener("change", () => carregarLivros(campoBusca.value.trim()));
+document.querySelector("#fechar-modal").addEventListener("click", () => modalCadastro.close());
+
+document.querySelector(".sidebar").addEventListener("click", (e) => {
+    const botao = e.target.closest("[data-acao]");
+    if (!botao) return;
+    const acao = botao.dataset.acao;
+
+    if (acao === "voltar") {
+        telaBiblioteca.style.display = "none";
+        telaLogin.style.display = "flex";
+        cabecalhoLogin.style.display = "flex";
+        return;
+    }
+
+    document.querySelectorAll(".menu-item").forEach((b) => b.classList.remove("ativo"));
+    botao.classList.add("ativo");
+
+    if (acao === "todos") { campoBusca.value = ""; filtroGenero.value = ""; carregarLivros(); }
+    if (acao === "cadastrar") modalCadastro.showModal();
+    if (acao === "genero") {
+    filtroGenero.focus();
+    try { filtroGenero.showPicker(); } catch (e) { /* sem showPicker: fica só o foco */ }
+}
+    if (acao === "busca") campoBusca.focus();
+});
+function redimensionarImagem(arquivo, larguraMax = 300, alturaMax = 450) {
+    return new Promise((resolve, reject) => {
+        const leitor = new FileReader();
+        leitor.onerror = reject;
+        leitor.onload = () => {
+            const img = new Image();
+            img.onerror = reject;
+            img.onload = () => {
+                const escala = Math.min(1, larguraMax / img.width, alturaMax / img.height);
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.round(img.width * escala);
+                canvas.height = Math.round(img.height * escala);
+                const ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#fff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL("image/jpeg", 0.8));
+            };
+            img.src = leitor.result;
+        };
+        leitor.readAsDataURL(arquivo);
+    });
+}

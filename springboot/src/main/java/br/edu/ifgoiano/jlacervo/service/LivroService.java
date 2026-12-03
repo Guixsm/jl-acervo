@@ -23,7 +23,7 @@ public class LivroService {
                 livro.getAutor(),
                 livro.getAnoPublicacao(),
                 livro.getGenero());
-
+                livroValidado.setCapa(livro.getCapa());
         //salva o livro no banco de dados
         return livroRepository.save(livroValidado);
     }
@@ -49,7 +49,9 @@ public class LivroService {
         livro.setAutor(dadosValidados.getAutor());
         livro.setAnoPublicacao(dadosValidados.getAnoPublicacao());
         livro.setGenero(dadosValidados.getGenero());
-
+        if (novosDados.getCapa() != null) {
+    livro.setCapa(novosDados.getCapa());
+}
         // Salva as alterações no banco de dados.
         return livroRepository.save(livro);
     }
