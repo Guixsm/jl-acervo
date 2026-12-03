@@ -161,6 +161,19 @@ O contrato da API especifica as seguintes operações:
 
 Para consultar os formatos das requisições, respostas HTTP, atributos e regras de comunicação, acesse o [Contrato da API](docs/CONTRATO_API.md).
 
+## Solução de problemas
+
+| Sintoma | Causa provável e solução |
+|---|---|
+| `Could not resolve placeholder 'DB_USER'` | As variáveis de ambiente não foram definidas neste terminal (passo 4). |
+| `Access denied for user ...` | Senha errada em `DB_PASSWORD`, ou o usuário não foi criado. |
+| `Conexão recusada` ou `Communications link failure` | O MySQL não está rodando. No Linux, `sudo systemctl start mysqld`. No Windows, confira o serviço. |
+| `Permissão negada` ao executar `./mvnw` | Use `sh mvnw spring-boot:run`, ou `chmod +x mvnw`. |
+| A página abre, mas a lista não carrega | O backend não está rodando, ou o frontend não foi aberto pela porta 5500 (CORS). |
+| `curl: (7) Failed to connect ... port 8080` | O backend não está em execução. |
+
+O passo a passo completo da configuração do banco, com a redefinição de senha do `root`, está no [guia em `docs/`](docs/Guia%20banco%20de%20dados).
+
 ## Documentação complementar
 
 O projeto possui documentação técnica adicional no diretório `docs/`:
