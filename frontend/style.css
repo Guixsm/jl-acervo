@@ -601,7 +601,7 @@ body::after  { bottom: 0; background-position: bottom center; }
 .login-rodape {
     margin: 0;
     text-align: center;
-    color: #713b22;
+    color: #a84423;
     font-size: 12px;
 }
 .login-cadastro a { color: #ffffff; font-weight: bold; }
@@ -739,4 +739,52 @@ body::after  { bottom: 0; background-position: bottom center; }
 
 .capa-img {
     margin-bottom: 12px;
+}
+
+.formulario-login {
+    background-color: #b25d55;
+}
+.login-cadastro {
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.login-cadastro a {
+    color: #ffffff;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.login-cadastro a:hover {
+    color: #f5e6be;
+}
+/* rótulos Email e Senha */
+#formulario-login label {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* "ou" entre o Entrar e os botões sociais */
+.separador-login {
+    color: #f5e6be;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.separador-login::before,
+.separador-login::after {
+    border-color: rgba(255, 255, 255, 0.75);
+}
+
+/* Esqueceu a senha? */
+#formulario-login a {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
