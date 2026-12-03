@@ -152,10 +152,12 @@ O frontend se comunica com o backend por meio de uma API REST desenvolvida com S
 
 O contrato da API especifica as seguintes operações:
 
-| Método | Endpoint | Finalidade |
-|---|---|---|
-| POST | `/api/livros` | Cadastrar livros |
-| GET | `/api/livros` | Consultar livros cadastrados |
+| Método | Endpoint | Finalidade | Respostas |
+|---|---|---|---|
+| `GET` | `/api/livros` | Listar os livros cadastrados | `200` |
+| `GET` | `/api/livros?busca=texto` | Buscar livros pelo título ou autor, sem diferenciar maiúsculas de minúsculas | `200` (lista vazia se nada for encontrado) |
+| `POST` | `/api/livros` | Cadastrar um livro | `201`, `400` |
+| `PUT` | `/api/livros/{id}` | Editar um livro | `200`, `400`, `404` |
 
 Para consultar os formatos das requisições, respostas HTTP, atributos e regras de comunicação, acesse o [Contrato da API](docs/CONTRATO_API.md).
 
