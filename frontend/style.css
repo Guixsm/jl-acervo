@@ -581,3 +581,18 @@ a:focus-visible {
     flex: none;
     width: 100%;
 }
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 50vh;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url("assets/padrao-livro.png");
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+}
+body::before { top: 0;    background-position: top center; }
+body::after  { bottom: 0; background-position: bottom center; }
