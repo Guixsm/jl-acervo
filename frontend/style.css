@@ -248,7 +248,7 @@ a:focus-visible {
     align-items: center;
     justify-content: space-between;
     gap: 8px 24px;
-    padding: 16px 4%;
+    padding: 16px 1%;
     margin: 0;
     background-color: transparent;
     color: #713b22;
@@ -257,7 +257,7 @@ a:focus-visible {
 }
 
 .cabecalho-login h1 {
-    margin: 0;
+    margin: 5px;
     font-size: clamp(36px, 9vw, 65px);
     text-align: left;
     padding-left: clamp(0px, 3vw, 55px);
@@ -596,3 +596,133 @@ body::after {
 }
 body::before { top: 0;    background-position: top center; }
 body::after  { bottom: 0; background-position: bottom center; }
+
+.login-cadastro,
+.login-rodape {
+    margin: 0;
+    text-align: center;
+    color: #713b22;
+    font-size: 12px;
+}
+.login-cadastro a { color: #ffffff; font-weight: bold; }
+.login-rodape { font-size: 10px; letter-spacing: 0.04em; color: #ffffff; }
+
+@media (min-width: 900px) and (orientation: landscape) {
+    #tela-login {
+        overflow: visible;
+        align-items: stretch;
+        min-height: 620px;
+    }
+
+    /* card: sobe pro topo e fica mais compacto */
+    .painel-formulario { justify-content: flex-start; }
+    .formulario-login {
+        min-height: 0;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 24px 28px;
+    }
+    .icone-livros { width: 200px; }
+
+    /* a imagem deixa de definir a altura da tela */
+    .painel-imagem {
+        position: relative;
+        overflow: visible;
+        padding: 0;
+        min-height: 0;
+    }
+    .imagem-biblioteca {
+        position: absolute;
+        top: 20px;
+        left: 40px;
+        width: calc(100% - 52px);
+        height: calc(100% - 40px);
+        max-height: none;
+        object-fit: cover;
+        border-radius: 28px;
+        z-index: 1;
+    }
+
+    /* moldura inclinada atrás da foto */
+    .painel-imagem::before {
+        content: "";
+        position: absolute;
+        top: 14px;
+        left: 36px;
+        width: calc(100% - 44px);
+        height: calc(100% - 28px);
+        border: 2px solid #7d211f;
+        border-radius: 28px;
+        transform: skewY(-3deg);
+        z-index: 0;
+    }
+
+    /* reflexo diagonal sobre a foto */
+    .painel-imagem::after {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: 40px;
+        width: calc(100% - 52px);
+        height: calc(100% - 40px);
+        border-radius: 28px;
+        background: linear-gradient(to top right, rgba(255, 255, 255, 0.22) 0 45%, transparent 45%);
+        pointer-events: none;
+        z-index: 2;
+    }
+}
+@media (min-width: 900px) and (orientation: landscape) {
+    .painel-imagem::after {
+        background: linear-gradient(to top left, rgba(255, 255, 255, 0.14) 0 45%, transparent 45%);
+    }
+}
+/* título centralizado sobre o card (layout empilhado: janela estreita ou vertical) */
+@media not all and (min-width: 900px) and (orientation: landscape) {
+    .cabecalho-login {
+        justify-content: center;
+        text-align: center;
+    }
+    .cabecalho-login h1 {
+        width: 100%;
+        padding-left: 0;
+        text-align: center;
+    }
+    .cabecalho-login nav { justify-content: center; }
+}
+
+/* mais respiro entre os campos do login (vale para todos os tamanhos) */
+#formulario-login { gap: 20px; }
+#formulario-login label { margin-bottom: -10px; }  /* mantém cada label colado ao seu campo */
+.formulario-login { gap: 14px; }
+
+.formulario-login h2 { margin-bottom: 32px; }   /* mais ar entre o título e o e-mail */
+#formulario-login { margin-block: 24px; }        /* afasta o bloco do título e do rodapé */
+
+@media (min-width: 900px) and (orientation: landscape) {
+    #tela-login { min-height: calc(100dvh - 130px); }
+    .painel-formulario { align-self: stretch; padding-bottom: 0; }
+    .formulario-login { flex: 1; min-height: 100%; justify-content: space-between; }
+}
+
+/* letras maiores */
+.formulario-login h2 { font-size: clamp(22px, 2.2vw, 30px); margin-bottom: 32px; }
+#formulario-login label { font-size: 17px; }
+#formulario-login input { font-size: 17px; }
+#formulario-login button[type="submit"] { font-size: 18px; }
+.link-recuperacao { font-size: 16px; }
+.separador-login { font-size: 15px; }
+.botao-social { font-size: 16px; }
+.login-cadastro { font-size: 15px; }
+.login-rodape { font-size: 12px; }
+.cabecalho-login a { font-size: 16px; }
+
+.icone-livros { margin-bottom: 16px; }
+.icone-livros .icone-livros,
+.icone-livros img { width: clamp(260px, 22vw, 340px); }
+
+@media (min-width: 900px) and (orientation: landscape) {
+    .icone-livros img,
+    img.icone-livros { width: clamp(280px, 22vw, 360px); }
+}
+
+.cabecalho-login h1 { margin-top: 0; position: relative; top: 24px; }
